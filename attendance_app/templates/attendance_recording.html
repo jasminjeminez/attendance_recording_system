@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Attendance Recording · Attendance Recording System{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="page-eyebrow">Module 03 &middot; 4 points</p>
+  <h1>Attendance Recording</h1>
+  <p>Record Attendance Here. <span class="badge pk">PK</span> <code>attRN</code> <span class="badge fk">FK</span> <code>empID</code> &middot; <a href="{{ url_for('index') }}">Back to Menu</a></p>
+</div>
+
+<div class="panel">
+  <h2>Record attendance</h2>
+  {% if employees %}
+  <form method="POST" action="{{ url_for('attendance_add') }}" class="form-grid">
+    <div>
+      <label for="empID">Emp. ID</label>
+      <select name="empID" id="empID" required>
+        {% for e in employees %}
+        <option value="{{ e.empID }}">#{{ e.empID }} — {{ e.empFName }} {{ e.empLName }} ({{ e.depName }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="attDate">Date</label>
+      <input type="date" name="attDate" id="attDate" required>
+    </div>
+    <div>
+      <label for="attTimeIn">Time In</label>
+      <input type="time" name="attTimeIn" id="attTimeIn" required>
+    </div>
+    <div>
+      <label for="attTimeOut">Time Out</label>
+      <input type="time" name="attTimeOut" id="attTimeOut" required>
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary">Save record</button>
+    </div>
+  </form>
+  {% else %}
+  <div class="empty-state">Add an employee first. <a href="{{ url_for('employees_list') }}">Go to Employees</a></div>
+  {% endif %}
+</div>
+
+<div class="panel">
+  <h2>Attendance records</h2>
+  {% if records %}
+  <table>
+    <thead>
+      <tr><th>Record #</th><th>Emp. ID</th><th>Employee</th><th>Date/Time In</th><th>Date/Time Out</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td class="muted">{{ r.attRN }}</td>
+        <td class="muted">{{ r.empID }}</td>
+        <td>{{ r.empFName }} {{ r.empLName }}</td>
+        <td>{{ r.attDate }} {{ r.attTimeIn }}</td>
+        <td>{{ r.attDate }} {{ r.attTimeOut }}</td>
+        <td>
+          {% if r.attStat == 'Cancelled' %}
+          <span class="status-pill status-cancelled">Cancelled</span>
+          {% else %}
+          <span class="status-pill status-active">Active</span>
+          {% endif %}
+        </td>
+        <td>
+          <form method="POST" action="{{ url_for('attendance_cancel', attRN=r.attRN) }}" style="display:inline;">
+            {% if r.attStat == 'Cancelled' %}
+            <button type="submit" class="btn btn-ghost btn-sm">Restore</button>
+            {% else %}
+            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this attendance record?');">Cancel</button>
+            {% endif %}
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No attendance records yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

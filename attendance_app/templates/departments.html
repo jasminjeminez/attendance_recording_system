@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Departments · Attendance Recording System{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="page-eyebrow">Module 01 &middot; 4 points</p>
+  <h1>Departments Management</h1>
+  <p>Add a Department Here. <span class="badge pk">PK</span> <code>depCode</code> &middot; <a href="{{ url_for('index') }}">Back to Menu</a></p>
+</div>
+
+<div class="panel">
+  <h2>Add a department</h2>
+  <form method="POST" action="{{ url_for('departments_add') }}" class="form-grid">
+    <div>
+      <label for="depName">Name</label>
+      <input type="text" name="depName" id="depName" required placeholder="e.g. Accounting">
+    </div>
+    <div>
+      <label for="depHead">Head</label>
+      <input type="text" name="depHead" id="depHead" required placeholder="e.g. Julius">
+    </div>
+    <div>
+      <label for="depTelNo">Tel. No</label>
+      <input type="text" name="depTelNo" id="depTelNo" required placeholder="e.g. 2557777">
+    </div>
+    <div>
+      <button type="submit" class="btn btn-primary">Add department</button>
+    </div>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>All departments</h2>
+  {% if departments %}
+  <table>
+    <thead>
+      <tr><th>Code</th><th>Name</th><th>Head</th><th>Tel. No</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for d in departments %}
+      <tr>
+        <td class="muted">{{ d.depCode }}</td>
+        <td><strong>{{ d.depName }}</strong></td>
+        <td>{{ d.depHead }}</td>
+        <td>{{ d.depTelNo }}</td>
+        <td class="row-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openEditModal({{ d.depCode }}, '{{ d.depName|e }}', '{{ d.depHead|e }}', '{{ d.depTelNo|e }}')">Edit</button>
+          <form method="POST" action="{{ url_for('departments_delete', depCode=d.depCode) }}" onsubmit="return confirm('Delete this department? This also removes its employees and their attendance records.');" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm">Del</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">No departments yet. Add one above.</div>
+  {% endif %}
+</div>
+
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEditModal()">&times;</button>
+    <h3>Update department</h3>
+    <form method="POST" id="editForm" class="form-grid" style="grid-template-columns:1fr;">
+      <div>
+        <label>Name</label>
+        <input type="text" id="edit_depName" name="depName" required>
+      </div>
+      <div>
+        <label>Head</label>
+        <input type="text" id="edit_depHead" name="depHead" required>
+      </div>
+      <div>
+        <label>Tel. No</label>
+        <input type="text" id="edit_depTelNo" name="depTelNo" required>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function openEditModal(depCode, depName, depHead, depTelNo){
+  document.getElementById('editForm').action = "/departments/update/" + depCode;
+  document.getElementById('edit_depName').value = depName;
+  document.getElementById('edit_depHead').value = depHead;
+  document.getElementById('edit_depTelNo').value = depTelNo;
+  document.getElementById('editModal').classList.add('is-open');
+}
+function closeEditModal(){
+  document.getElementById('editModal').classList.remove('is-open');
+}
+</script>
+{% endblock %}

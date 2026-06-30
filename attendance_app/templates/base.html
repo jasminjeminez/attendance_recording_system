@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Employee Attendance Recording System{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="rail-mark">EARS</span>
+      <div class="rail-brand-text">
+        <strong>Attendance Recording</strong>
+        <small>CCS &middot; Capstone Skills Test</small>
+      </div>
+    </div>
+
+    <nav class="rail-nav">
+      <a href="{{ url_for('index') }}" class="{{ 'is-active' if request.endpoint=='index' }}">
+        <span class="tab-no">00</span> Menu
+      </a>
+      <a href="{{ url_for('departments_list') }}" class="{{ 'is-active' if request.endpoint=='departments_list' }}">
+        <span class="tab-no">01</span> Departments
+      </a>
+      <a href="{{ url_for('employees_list') }}" class="{{ 'is-active' if request.endpoint=='employees_list' }}">
+        <span class="tab-no">02</span> Employees
+      </a>
+      <a href="{{ url_for('attendance_recording') }}" class="{{ 'is-active' if request.endpoint=='attendance_recording' }}">
+        <span class="tab-no">03</span> Attendance Recording
+      </a>
+      <a href="{{ url_for('monitoring_employee') }}" class="{{ 'is-active' if request.endpoint=='monitoring_employee' }}">
+        <span class="tab-no">04</span> Monitoring · Employee
+      </a>
+      <a href="{{ url_for('monitoring_daterange') }}" class="{{ 'is-active' if request.endpoint=='monitoring_daterange' }}">
+        <span class="tab-no">05</span> Monitoring · Date Range
+      </a>
+    </nav>
+
+    <div class="rail-schema">
+      <p class="rail-schema-title">Schema</p>
+      <div class="schema-row"><span class="badge pk">PK</span> depCode &rarr; Departments</div>
+      <div class="schema-row"><span class="badge pk">PK</span> empID &rarr; Employees</div>
+      <div class="schema-row"><span class="badge pk">PK</span> attRN &rarr; Attendance</div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

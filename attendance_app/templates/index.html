@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Menu · Employee Attendance Recording System{% endblock %}
+{% block content %}
+<div class="page-head">
+  <p class="page-eyebrow">Capstone Project 2 &middot; Skills Test</p>
+  <h1>Employee Attendance Recording System</h1>
+  <p>Choose a transaction below. The system tracks Departments, Employees, and Attendance records and rolls them up into per-employee and date-range monitoring reports.</p>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="label">Departments</div>
+    <div class="value">{{ stats.departments }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Employees</div>
+    <div class="value">{{ stats.employees }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="label">Attendance Records</div>
+    <div class="value">{{ stats.attendance }}</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Choose your transaction</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Module</th><th>What it does</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="muted">01</td>
+        <td><strong>Departments Management</strong></td>
+        <td class="muted">Add, edit, and delete department records.</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{ url_for('departments_list') }}">Open</a></td>
+      </tr>
+      <tr>
+        <td class="muted">02</td>
+        <td><strong>Employees Management</strong></td>
+        <td class="muted">Add, edit, and delete employee records.</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{ url_for('employees_list') }}">Open</a></td>
+      </tr>
+      <tr>
+        <td class="muted">03</td>
+        <td><strong>Attendance Recording</strong></td>
+        <td class="muted">Log time in/out per employee; cancel a record if needed.</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{ url_for('attendance_recording') }}">Open</a></td>
+      </tr>
+      <tr>
+        <td class="muted">04</td>
+        <td><strong>Attendance Monitoring (By Employee)</strong></td>
+        <td class="muted">Look up one employee's full attendance log, hours, and salary.</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{ url_for('monitoring_employee') }}">Open</a></td>
+      </tr>
+      <tr>
+        <td class="muted">05</td>
+        <td><strong>Attendance Monitoring (Date Range)</strong></td>
+        <td class="muted">View all attendance records within a date range, with totals.</td>
+        <td><a class="btn btn-ghost btn-sm" href="{{ url_for('monitoring_daterange') }}">Open</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}
